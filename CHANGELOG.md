@@ -5,6 +5,13 @@ the corresponding GitHub Release; a release can't ship without its section
 (enforced by `scripts/check-changelog.sh` in CI). The GitHub "Full Changelog"
 compare link is appended automatically — don't add it here.
 
+## v6.0.41-alternate
+
+- Alternate build of Haven v6.0.41: application ID `sh.haven.app.alternate` (suffix `.alternate`) so it installs side-by-side with the original `sh.haven.app` without overwriting it or its data.
+- Display name changed to "Haven Alternate"; all provider authorities (`${applicationId}.provider`, `.fileprovider`, `.shizuku`, `.androidx-startup`) resolve to the alternate package ID, so they do not collide with the original installation.
+- All features, resources, version code (1059), version name (6.0.41), and signing behavior preserved from upstream v6.0.41. Signed with a dedicated alternate signing key (never the original's).
+- Shortcut action/targetPackage updated to `sh.haven.app.alternate`; namespace retained as `sh.haven.app` so R class, Kotlin imports, and relative component names keep resolving.
+
 ## v6.0.41
 
 - Add share intake (`ACTION_SEND` / `SEND_MULTIPLE`, any MIME type): sharing a file from any app into Haven copies it into the public Downloads folder (the same directory the Files tab's `Downloads` volume lists, so it appears immediately) and opens the Files tab there with a snackbar naming what was saved; name collisions become `name (1).ext` instead of overwriting, and on devices where Haven lacks "All files access" the copy goes through `MediaStore.Downloads` with `IS_PENDING` held for the duration of the write, so scoped storage is covered and no partial file is ever visible to other apps (#959, thanks pixel4696).
