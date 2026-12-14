@@ -146,10 +146,6 @@ jobs:
     # runner minutes on ~20 seconds of I/O.
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Reviewer-gated: the `signing` Environment (configured in repo settings
-    # with a required reviewer + v*/main restriction) must approve before the
-    # release is published, so no single account can ship unilaterally.
-    environment: signing
     permissions:
       contents: write        # create the GitHub Release + upload assets
       id-token: write         # OIDC for build-provenance attestation

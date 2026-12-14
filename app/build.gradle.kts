@@ -11,7 +11,7 @@ android {
     compileSdkMinor = 1
 
     defaultConfig {
-        applicationId = "sh.haven.app"
+        applicationId = "sh.haven.app.alternate"
         minSdk = 26
         targetSdk = 35
         versionCode = 1059
